@@ -54,7 +54,7 @@ main p {
 }
 .home-intro {
     background-color: #FFFDF8;
-    border-left: 6px solid #65695B;
+    border: 1px solid #000;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(31, 45, 61, 0.1);
 }
@@ -126,4 +126,23 @@ main p {
     background: linear-gradient(135deg, #2B3E54, #4C6170, #65695B);
     color: white;
     border-top: 3px solid #C0C4B7;
+}
+.how-it-works h2 {
+    color: #2B3E54;
+}
+.how-step {
+    background-color: #FFFDF8;
+    border: 1px solid #C0C4B7;
+    border-top: 4px solid #65695B;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 4px 15px rgba(31, 45, 61, 0.08);
+}
+.how-step h3 {
+    color: #2B3E54;
+    margin-bottom: 14px;
+}
+.how-step p {
+    margin-bottom: 0;
+    line-height: 1.7;
 }

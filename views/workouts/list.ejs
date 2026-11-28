@@ -3,7 +3,8 @@
 
 <main class="container py-5">
     <h1><%= title %></h1>
-    <p>Your recorded exercises, sets, reps, and weight.</p>
+    <p>Record your workouts, sets, reps, and weight.</p>
+    <p>Keep track of your latest PRs during each workout.</p>
     <a href="/workouts/add" class="btn btn-primary mb-3">
         Add Workout
     </a>
@@ -16,10 +17,9 @@
                     <th>Sets</th>
                     <th>Reps</th>
                     <th>Weight (lbs)</th>
-                    <th>Actions</th>
+                    <th>Edit/delete</th>
                 </tr>
             </thead>
-
             <tbody>
                 <% if (Workoutlist.length === 0) { %>
                     <tr>
@@ -28,7 +28,6 @@
                         </td>
                     </tr>
                 <% } %>
-
                 <% for (let count = 0; count < Workoutlist.length; count++) { %>
                     <tr>
                         <td><%= Workoutlist[count].exerciseName %></td>

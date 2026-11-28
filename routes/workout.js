@@ -29,7 +29,6 @@ router.post('/add', async function(req, res, next) {
             reps: req.body.reps,
             weight: req.body.weight
         });
-
         await newWorkout.save();
         res.redirect('/workouts');
     }
@@ -43,11 +42,9 @@ router.get('/edit/:id', async function(req, res, next) {
             _id: req.params.id
     });
 let workout = Workoutlist[0];
-
         if (!workout) {
             return res.status(404).send('Workout not found');
         }
-
         res.render('workouts/edit', {
             title: 'Edit Workout',
             workout: workout
@@ -64,7 +61,6 @@ router.post('/edit/:id', async function(req, res, next) {
         if (!workout) {
             return res.status(404).send('Workout not found');
         }
-
         workout.exerciseName = req.body.exerciseName;
         workout.date = req.body.date;
         workout.sets = req.body.sets;
@@ -101,7 +97,6 @@ router.post('/delete/:id', async function(req, res, next) {
         if (result.deletedCount === 0) {
             return res.status(404).send('Workout not found');
         }
-
         res.redirect('/workouts');
     }
     catch (err) {
