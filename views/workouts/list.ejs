@@ -11,6 +11,7 @@
     <div class="table-responsive">
         <table class="table table-bordered table-striped">
             <thead>
+                 <!--Header row-->
                 <tr>
                     <th>Exercise</th>
                     <th>Date</th>
@@ -28,6 +29,7 @@
                         </td>
                     </tr>
                 <% } %>
+                <!--workout rows-->
                 <% for (let count = 0; count < Workoutlist.length; count++) { %>
                     <tr>
                         <td><%= Workoutlist[count].exerciseName %></td>
@@ -40,6 +42,7 @@
                                class="btn btn-warning btn-sm">
                                 Edit
                             </a>
+                            <!--Delete confirmation at the top of page-->
                             <form action="/workouts/delete/<%= Workoutlist[count]._id %>"
                                   method="post"
                                   class="d-inline"

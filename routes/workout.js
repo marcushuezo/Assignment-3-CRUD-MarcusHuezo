@@ -1,7 +1,9 @@
 let express = require('express');
 let router = express.Router();
+//connect my router with model
 let Workout = require('../models/workout');
 
+//show workouts
 router.get('/', async function(req, res, next) {
     try {
         let Workoutlist = await Workout.find();
@@ -15,6 +17,7 @@ router.get('/', async function(req, res, next) {
         next(err);
     }
 });
+//add workouts
 router.get('/add', function(req, res) {
     res.render('workouts/add', {
         title: 'Add Workout'
@@ -36,6 +39,7 @@ router.post('/add', async function(req, res, next) {
         next(err);
     }
 });
+//edit workouts
 router.get('/edit/:id', async function(req, res, next) {
     try {
         let Workoutlist = await Workout.find({
@@ -74,6 +78,7 @@ router.post('/edit/:id', async function(req, res, next) {
         next(err);
     }
 });
+//delete workouts
 router.post('/delete/:id', async function(req, res, next) {
     try {
         let result = await Workout.deleteOne({

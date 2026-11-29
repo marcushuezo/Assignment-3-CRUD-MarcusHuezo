@@ -1,5 +1,6 @@
 let mongoose = require('mongoose');
 
+// workout variables 
 let workoutModel = mongoose.Schema({
     exerciseName: String,
     date: String,
@@ -10,5 +11,5 @@ let workoutModel = mongoose.Schema({
 {
     collection: 'workouts'
 });
-
+// export the Workout model
 module.exports = mongoose.model('Workout', workoutModel);

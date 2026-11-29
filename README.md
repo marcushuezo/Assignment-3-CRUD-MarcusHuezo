@@ -2,9 +2,9 @@
 
 ## Citations
 
-I followed the class demo to connect to MongoDB. When i ran into connection issues. ChatGPT helped me by loading my connection string from .env with dotenv in the assignment 3 instructions.
+I followed the class demo to connect to MongoDB. When i ran into connection issues, ChatGPT helped me by loading my connection string from .env with dotenv in the assignment 3 instructions.
 
-I asked ChatGPT for help when my MongoDB connection wasn’t working, Bootstrap wasn’t loading, and port 3000 was already in use. I also used it to troubleshoot the Delete button and confirmation message on my Workouts page
+I asked ChatGPT for help when my MongoDB connection wasnt working, Bootstrap wasnt loading, and port 3000 was already in use. I also used it to troubleshoot the Delete button and confirmation message on my Workouts page.
 
 Bootstrap: https://getbootstrap.com/
 Montserrat font: https://fonts.google.com/specimen/Montserrat
@@ -17,7 +17,7 @@ I did not use any code from external online sources. I only used the professors 
 
 I used the Mean stack development powerpoint to help me set up Express and EJS in config - app.js. Where I set my views folder, loaded the css and other files from public, and connected to the Workouts route. I followed the CRUD Part 1 demo to build my Workouts page. I used the professors book list as a example for getting the workouts in routes - workout.js and showing each one as a row in list.ejs.
 
-I used the MongoDB PowerPoint to set up the schema in models - workout.js with for the exercise name, date, sets, reps, and weight. 
+I used the MongoDB PowerPoint to set up the schema in models - workout.js for the exercise name, date, sets, reps, and weight. 
 
 ## Pages
 
@@ -27,7 +27,7 @@ Footer — Contains the copyright information.
 
 Home — Introduces the Tracker and explains how to enter, save, and review workouts. also includes a Log Your Workouts button for easy access.
 
-Workouts — Displays your saved exercises, dates, sets, reps, and weights in pounds. Once you’re signed in, you can edit or delete an entry here.
+Workouts — Displays your saved exercises, dates, sets, reps, and weights lifted. you can edit or delete an entry in this tab.
 
 Add Workout — Contains a form for entering and saving your new workout/exercises.
 
