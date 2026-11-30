@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<%- include('../partials/main_nav') %>
+
+<main class="container py-5">
+    <div class="home-intro p-4 mx-auto col-md-8 col-lg-6">
+        <h1><%= title %></h1>
+        <p>Choose Google or GitHub to create your Workout Tracker account to hit those PRs!</p>
+        <% if(message.length > 0) { %>
+            <div class="alert alert-danger" role="alert">
+                <%= message[0] %>
+            </div>
+        <% } %>
+<!--register with google or github-->
+        <div class="d-flex flex-wrap gap-2">
+            <form action="/auth/google" method="get">
+                <button type="submit" class="btn btn-primary">Register with Google</button>
+            </form>
+            <form action="/auth/github" method="get">
+                <button type="submit" class="btn btn-primary">Register with GitHub</button>
+            </form>
+        </div>
+        <p class="mt-3 mb-0">Already registered<a href="/login">Log in</a>.</p>
+    </div>
+</main>
+<%- include('../partials/footer') %>

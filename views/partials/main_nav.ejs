@@ -1,10 +1,24 @@
 <!--navigation bar-->
+<% let signedIn = typeof displayName === 'string' && displayName; %>
 <nav class="navbar navbar-dark site-nav">
     <div class="nav-inner">
         <a class="navbar-brand" href="/">Workout Tracker</a>
-        <div class="nav-links">
-            <a class="nav-link text-white" href="/">Home</a>
-            <a class="nav-link text-white" href="/workouts">Workouts</a>
-        </div>
+
+        <div class="nav-links flex-wrap">
+    <% if (!signedIn) { %>
+        <a class="nav-link text-white" href="/login">Login</a>
+    <% } %>
+    <a class="nav-link text-white" href="/">Home</a>
+    <a class="nav-link text-white" href="/workouts">Workouts</a>
+</div>
+<!--Authentication-->
+        <% if (signedIn) { %>
+            <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-end gap-2 text-white">
+                <span>Welcome, <%= displayName %></span>
+                <form action="/logout" method="post">
+                    <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                </form>
+            </div>
+        <% } %>
     </div>
 </nav>

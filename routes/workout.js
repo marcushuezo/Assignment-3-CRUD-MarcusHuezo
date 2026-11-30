@@ -3,6 +3,16 @@ let router = express.Router();
 //connect my router with model
 let Workout = require('../models/workout');
 
+//signin will give access to change workouts - Authentication
+function requireAuth(req,res,next)
+{
+    if(!req.isAuthenticated())
+    {
+        return res.redirect('/login');
+    }
+    next();
+}
+
 //show workouts
 router.get('/', async function(req, res, next) {
     try {
@@ -18,12 +28,14 @@ router.get('/', async function(req, res, next) {
     }
 });
 //add workouts
-router.get('/add', function(req, res) {
+// Authentication
+router.get('/add', requireAuth, (req, res) => {
     res.render('workouts/add', {
         title: 'Add Workout'
     });
 });
-router.post('/add', async function(req, res, next) {
+// Authentication
+router.post('/add',requireAuth,async(req,res,next) => {
     try {
         let newWorkout = new Workout({
             exerciseName: req.body.exerciseName,
@@ -40,12 +52,13 @@ router.post('/add', async function(req, res, next) {
     }
 });
 //edit workouts
-router.get('/edit/:id', async function(req, res, next) {
+// Authentication
+router.get('/edit/:id',requireAuth,async(req,res,next) => {
     try {
         let Workoutlist = await Workout.find({
             _id: req.params.id
-    });
-let workout = Workoutlist[0];
+        });
+        let workout = Workoutlist[0];
         if (!workout) {
             return res.status(404).send('Workout not found');
         }
@@ -58,7 +71,8 @@ let workout = Workoutlist[0];
         next(err);
     }
 });
-router.post('/edit/:id', async function(req, res, next) {
+// Authentication
+router.post('/edit/:id',requireAuth,async(req,res,next) => {
     try {
         let workout = await Workout.findById(req.params.id);
 
@@ -70,7 +84,7 @@ router.post('/edit/:id', async function(req, res, next) {
         workout.sets = req.body.sets;
         workout.reps = req.body.reps;
         workout.weight = req.body.weight;
-
+        
         await workout.save();
         res.redirect('/workouts');
     }
@@ -79,12 +93,12 @@ router.post('/edit/:id', async function(req, res, next) {
     }
 });
 //delete workouts
-router.post('/delete/:id', async function(req, res, next) {
+// Authentication
+router.post('/delete/:id',requireAuth,async(req,res,next) => {
     try {
         let result = await Workout.deleteOne({
             _id: req.params.id
         });
-
         if (result.deletedCount === 0) {
             return res.status(404).send('Workout not found');
         }
