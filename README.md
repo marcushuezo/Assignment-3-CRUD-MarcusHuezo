@@ -2,7 +2,7 @@
 
 Latest commit is the project plan doc. 
 
-render link: https://assignment-3-crud-operation-8gzk.onrender.com/workouts
+render link: https://assignment-3-crud-operation-8gzk.onrender.com/
 
 ## Citations
 
