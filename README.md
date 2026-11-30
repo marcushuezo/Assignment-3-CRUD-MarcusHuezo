@@ -1,5 +1,7 @@
 # Assignment 3 - CRUD Operation
 
+Latest commit is the project plan doc. 
+
 ## Citations
 
 I followed the class demo to connect to MongoDB. When i ran into connection issues, ChatGPT helped me by loading my connection string from .env with dotenv in the assignment 3 instructions.
